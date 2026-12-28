@@ -1,0 +1,6 @@
+build/
+__pycache__/
+.DS_Store
+ref/
+golden/msx_init.txt
+disasm/park.sym

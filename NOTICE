@@ -1,0 +1,30 @@
+NOTICE
+======
+
+Athletic Land (1984) is a commercial MSX game by Konami. All rights in the
+original game, its audiovisual assets, music, manuals and packaging remain with
+the respective copyright holders.
+
+The Vector-06C port was started by I. Gorodetsky (ivagor) and A. Timoshenko
+(TimSoft), who released an unfinished beta in 2010
+(https://caglrc.cc/scalar/ware/862/). Its sources were not published. This
+repository continues from a disassembly of that beta.
+
+This repository contains:
+
+1. Original work of the author of this continuation — new and rewritten code
+   under `disasm/src/`, tools under `tools/` (except `tools/zx0/`),
+   documentation under `docs/` and the root README — licensed under the MIT
+   License (see LICENSE).
+
+2. Code disassembled from the 2010 beta, game logic, graphics, texts and music
+   of the original game (`disasm/`) and the ready-to-run image under `rom/`.
+   These materials are included solely for non-commercial research,
+   preservation and reproducible verification of the port. They are not
+   licensed under MIT. Redistribute or use them only in ways consistent with
+   applicable copyright law and the rights of the copyright holders.
+
+3. The ZX0 packer by Einar Saukas (`tools/zx0/`), BSD-3 — see
+   `tools/zx0/LICENSE`.
+
+This project is not affiliated with Konami, ivagor or TimSoft.
