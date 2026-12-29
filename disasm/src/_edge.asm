@@ -413,7 +413,8 @@ pal_isr_gate:
 	jp z, sv_gate
 	xor a
 	ld (pal_need), a
-	ld hl, pal_rgb5+15
+	ld hl, pal_rgb5+15	; чёрная на время постройки — pal_off
+pal_src	equ $-2
 	ld de, 0x100F
 pg_rgb:
 	ld a, e

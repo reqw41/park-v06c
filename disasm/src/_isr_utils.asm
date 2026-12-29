@@ -455,7 +455,7 @@ v12ac:	ld a,0x50
 	ld (0x1401),a
 	ld a,0x08
 	ld (0x1400),a
-	call l444d
+	call st_key		; l444d; запомнить, что старт — с живой клавиши
 	pop hl
 	ret
 	db 0x00,0x20,0xff,0x10,0xff,0xff,0xff,0x30
@@ -533,7 +533,7 @@ l135a:
 	call l464c
 	ret c
 	ld hl,l4919
-	call l442d
+	call ti_on		; l442d; титул готов — включить цвета
 	xor a
 	jp l41b3
 l136d:
@@ -571,7 +571,7 @@ v13a3:	ld (0x1400),a
 l13a9:
 	ld a,(0x1401)
 	call jp_CASE_A
-	dw 0x13b3
+	dw st_go		; с клавиши — сразу в игру; иначе l13b3 (титул ещё раз, как MSX)
 	dw l4000
 l13b3:
 	ld a,0x50

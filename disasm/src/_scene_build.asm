@@ -109,12 +109,14 @@ l5814:
 	call doBridge
 l583d:
 	jp do_player_move
-l5841:
+l5841:				; демо: сцена появляется готовой
+	call pal_off
 	call l446f
 	call PrepareSceneGfx
 	call l42d3
 	call l451c
-	jp main_loop_dispatch
+	call main_loop_dispatch
+	jp pal_on
 l5850:
 	ld a,(Scene)
 	or a

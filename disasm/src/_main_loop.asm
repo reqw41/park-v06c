@@ -49,6 +49,7 @@ l4052:
 	jp z,l4063
 	dec (hl)
 l4063:
+	call pal_off		; экран игрока появляется готовым
 	call l446f
 	call PrepareSceneGfx
 	call l451c
@@ -71,6 +72,7 @@ l4063:
 	ld de,0x2000
 	call l4491
 l4097:
+	call pal_on
 	ld a,0x90
 	jp l41b3
 l409c:
@@ -87,7 +89,9 @@ l409c:
 	ld bc,0x0020
 	xor a
 	call l4390
+	call pal_off		; первая сцена появляется готовой
 	call main_loop_dispatch
+	call pal_on
 	jp l41b1
 l40c0:
 	call l56f7
