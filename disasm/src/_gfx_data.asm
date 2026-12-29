@@ -689,13 +689,26 @@ xo_bw:				; (xs_bw1) ожидание луча: сплошные рисуютс�
 	jp nz, xo_b1
 	ld a, (XS_OLD + 0x51)	; пчела: без буфера — короткая оценка
 	call be_u
-	jp nz, hbp_r
+	jp nz, be_w
 xo_b1:
 	ld a, l
 	cp 0x4c
 	ld c, 21		; каштан не на чёрном: замер — 17–26 тыс. тактов
 	jp nc, hbp_r
 	ld c, 10		; каштан: одна плоскость
+	jp hbp_r
+be_w:				; (xo_bw) пчела без буфера: разницей (be_d3) — C = 10, иначе стереть и нарисовать,
+	ld a, (de)		; замер — 16,7 тыс. тактов (сцена 13: 4 точки за кадр вывода)
+	cp (hl)
+	jp nz, be_w1
+	inc l
+	inc e
+	ld a, (de)
+	sub (hl)
+	cp 2
+	jp z, hbp_r
+be_w1:
+	ld c, 16
 	jp hbp_r
 sbs_2:
 	ld hl, hx_gn + 8
