@@ -10,5 +10,5 @@ PY="${PYTHON:-python3}"
 "$PY" tools/pack_gfx.py
 for t in sound joy title holes deaths; do "$PY" tools/smoke_$t.py; done
 cp build/park_out.rom rom/AthleticLand-v06c.rom
-cp build/park_ru.rom rom/LegkayaAtletika-v06c.rom
-echo "готово: rom/AthleticLand-v06c.rom, rom/LegkayaAtletika-v06c.rom"
+cp build/park_ru.rom rom/Sportlandia-v06c.rom
+echo "готово: rom/AthleticLand-v06c.rom, rom/Sportlandia-v06c.rom"
