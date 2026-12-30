@@ -69,8 +69,7 @@ kvf_keys:
 	ld (hl), a
 	call nz, kv_mute	; выключили: погасить звучащие ноты музыки сразу
 kvf_pz:
-	ld a, c			; --- ВК: пауза ---
-	and 0x04
+	call kv_vk		; --- ВК: пауза, только в игре (_util.asm) ---
 	jp z, kvf_st
 	ld hl, kv_pause
 	ld a, (hl)

@@ -836,20 +836,23 @@ l669e:
 	ret nz
 	xor a
 	jp l669a
+; захват верёвки: у MSX — квадрат 16x16 у её конца, здесь на ROPE_T точек шире с каждой стороны
+ROPE_T equ 6
 l66a5:
 	ld de,PlayerY
 	ld a,(de)
-	add a,0x08
+	add a,0x08 + ROPE_T
 	sub (hl)
 	jp c,l66c2
-	cp 0x10
+	cp 0x10 + 2*ROPE_T
 	jp nc,l66c2
 	inc de
 	inc hl
 	ld a,(de)
+	add a,ROPE_T
 	sub (hl)
 	jp c,l66c2
-	cp 0x10
+	cp 0x10 + 2*ROPE_T
 	jp nc,l66c2
 	or a
 	ret
