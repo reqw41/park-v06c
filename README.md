@@ -21,6 +21,11 @@
 | Файл | Что это |
 |---|---|
 | [`rom/AthleticLand-v06c.rom`](rom/AthleticLand-v06c.rom) | игра; образ памяти **с адреса 0100h** — открывается в эмуляторах (Emu80, vector06js) и через меню ядра Vector-06C на MiSTer |
+| [`rom/LegkayaAtletika-v06c.rom`](rom/LegkayaAtletika-v06c.rom) | русская версия, **«Легкая атлетика»**: та же игра, переведены логотип и все надписи |
+
+| Русская версия: титул | Парк |
+|---|---|
+| ![](docs/screenshots/title_ru.png) | ![](docs/screenshots/park_ru.png) |
 
 ## Управление
 
@@ -59,13 +64,15 @@
 собирается сам).
 
 ```sh
-./build.sh                     # build/park_out.rom, проверки, rom/AthleticLand-v06c.rom
+./build.sh                     # обе версии: build/park_out.rom и build/park_ru.rom, проверки, rom/
 python3 tools/pack_gfx.py --write   # после правки disasm/data/gfx_block.bin
 ```
 
 - `disasm/park.asm` — каркас, `disasm/src/` — исходник: логика игры (`_main_loop`, `_scene_build`,
   `_game_action`, `_game_player`), вывод (`_xs*`, `_hero*`, `_edge`, `_fastput`), звук (`_sound`, `_sndvec`),
   управление (`_kvkeys`), общие подпрограммы (`_util`).
+- `disasm/park_ru.asm` — русская версия из тех же исходников (условие `RUS`); её логотип, шрифт и строки делает
+  `tools/ru/mkru.py`.
 - `tools/v06js/flick.js` — темп и разрывы на эмуляторе [vector06js](https://github.com/svofski/vector06js)
   (путь в `V06`): `PKBASE=$PWD node tools/v06js/flick.js tour`.
 - `golden/rec/` — записи ввода с MSX, `tools/golden.sh` — их съёмка в openMSX.

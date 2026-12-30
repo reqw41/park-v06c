@@ -791,7 +791,7 @@ l4614:
 	ld hl,l467f
 	call l4a3d
 	ld de,0x4200
-	ld b,0x11
+	ld b,LOGO_N
 l461f:
 	push bc
 	push de
@@ -822,9 +822,9 @@ l464c:
 	ld hl,0x140a
 	ld a,(hl)
 	inc (hl)
-	cp 0x11
+	cp LOGO_N
 	jp nc,l4674
-	ld de,0x3888
+	ld de,LOGO_A
 	ld c,a
 	add a,e
 	ld e,a

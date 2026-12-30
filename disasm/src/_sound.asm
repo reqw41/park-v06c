@@ -497,4 +497,7 @@ fr_cnt:				; хвост ПЗУ до 8000h: кадр — шаг логики, в�
 	or a
 	ret nz
 	jp vec_irq_snd
+	IFDEF RUS
+	.include "_ru_data2.asm"
+	ENDIF
 	ds 0x7ffe-$
